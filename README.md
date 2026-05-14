@@ -1,7 +1,7 @@
 # Geospatial Analysis Models for Econometric Analysis of Public Policy
 
-**Published:** draft
-**Medium:** [https://medium.com/@kyle-t-jones/geospatial-analysis-models-for-econometric-analysis-of-public-policy-153eb5dd25eb](https://medium.com/@kyle-t-jones/geospatial-analysis-models-for-econometric-analysis-of-public-policy-153eb5dd25eb)
+Published: draft
+Medium: [https://medium.com/@kyle-t-jones/geospatial-analysis-models-for-econometric-analysis-of-public-policy-153eb5dd25eb](https://medium.com/@kyle-t-jones/geospatial-analysis-models-for-econometric-analysis-of-public-policy-153eb5dd25eb)
 
 ## About
 
