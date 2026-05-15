@@ -64,34 +64,28 @@ import geopandas as gpd
 import pandas as pd
 import matplotlib.pyplot as plt
 import contextily as ctx
-```
 
-``` 
+
 # Load Census Tract Shapefile
 census_tracts = gpd.read_file('data/sd_census_tracts.shp')
-```
 
-``` 
+
 # Load Population Density Data
 population_density = pd.read_csv('data/population_density.csv')
-```
 
-``` 
+
 # Load Pollution Data
 pollution = gpd.read_file('data/air_quality_stations.shp')
-```
 
-``` 
+
 # Load Asthma Rates Data
 asthma_rates = pd.read_csv('data/asthma_rates.csv')
-```
 
-``` 
+
 # Merge Population Density Data with Census Tracts
 census_tracts = census_tracts.merge(population_density, on='tract_id')
-```
 
-``` 
+
 # Display the first few rows
 print(census_tracts.head())
 ```
@@ -105,9 +99,8 @@ ax.set_title('Population Density by Census Tract in San Diego')
 ctx.add_basemap(ax, source=ctx.providers.Stamen.TonerLite)
 plt.savefig('population_density.png')
 plt.show()
-```
 
-``` 
+
 # Plot Pollution Levels
 ax = pollution.plot(color='red', markersize=20, alpha=0.6, figsize=(10, 10))
 ax.set_title('Air Quality Monitoring Stations in San Diego')
@@ -121,21 +114,18 @@ Step 3: Spatial Overlay and Hotspot Analysis
 ```python
 from pysal.explore.esda.moran import Moran
 from pysal.lib.weights import Queen
-```
 
-``` 
+
 # Spatial Join to Aggregate Pollution Levels by Census Tract
 census_tracts = gpd.sjoin(census_tracts, pollution, how='left', op='contains')
 census_tracts['pollution_level'] = census_tracts.groupby('tract_id')['pm25'].transform('mean')
-```
 
-``` 
+
 # Spatial Lag and Autocorrelation Analysis
 w = Queen.from_dataframe(census_tracts)
 w.transform = 'r'
-```
 
-``` 
+
 # Moran's I for Spatial Autocorrelation
 moran = Moran(census_tracts['pollution_level'], w)
 print(f"Moran's I: {moran.I}, p-value: {moran.p_norm}")
@@ -155,9 +145,8 @@ census_tracts['priority_score'] = (
     census_tracts['asthma_rate'] * 
     census_tracts['pollution_level']
 )
-```
 
-``` 
+
 # Plot Priority Areas
 ax = census_tracts.plot(column='priority_score', cmap='Reds', legend=True, figsize=(10, 10))
 ax.set_title('Priority Areas for Fleet Electrification in San Diego')
