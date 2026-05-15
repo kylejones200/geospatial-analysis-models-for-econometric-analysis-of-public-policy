@@ -1,3 +1,8 @@
+---
+canonical_link: "https://medium.com/p/153eb5dd25eb"
+date_exported_from_medium: "November 10, 2025"
+---
+
 # Geospatial Analysis Models for Econometric Analysis of Public Policy Geospatial analysis models incorporate geographic data into econometric
 analysis, enabling policymakers to evaluate spatial dependencies...
 
@@ -158,6 +163,4 @@ plt.show()
 ### Policy Implications and Recommendations
 SDG&E prioritized fleet electrification in high-impact areas, reducing pollution in vulnerable communities. This geospatial analysis demonstrated how to identify priority zones using population density, socioeconomic vulnerability, health outcomes, and pollution levels. It showed the power of geospatial analysis for equitable and effective public policy.
 
-This post demonstrated how to use Python for geospatial analysis in public policy, providing a practical, data-driven approach for location-based decisions. [View original.](https://medium.com/p/153eb5dd25eb)
-
-Exported from [Medium](https://medium.com) on November 10, 2025.
+This post demonstrated how to use Python for geospatial analysis in public policy, providing a practical, data-driven approach for location-based decisions.
