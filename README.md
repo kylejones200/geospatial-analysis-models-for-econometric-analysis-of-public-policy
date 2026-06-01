@@ -11,14 +11,7 @@ This post uses geospatial analysis models for public policy using Python. It exp
 
 Public policy decisions are inherently spatial. Geographic factors influence economic opportunities, healthcare access, educational outcomes, environmental quality, and social equity. Policymakers need to understand these spatial patterns to design effective and equitable policies.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
