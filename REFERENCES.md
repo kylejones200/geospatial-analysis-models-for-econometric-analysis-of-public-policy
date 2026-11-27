@@ -31,3 +31,8 @@ This repo is an educational geospatial / spatial-econometrics sketch of steps 1â
 ## Article
 
 - Medium: https://medium.com/@kyle-t-jones/geospatial-analysis-models-for-econometric-analysis-of-public-policy-153eb5dd25eb
+
+## Geospatial data
+
+- CalEnviroScreen 5.0 â€” https://publish.data.ca.gov/dataset/calenviroscreen-5-0  
+  See DATA_SOURCES.md for download URLs and field mapping.

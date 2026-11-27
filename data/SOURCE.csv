@@ -1,0 +1,2 @@
+source,portal,csv_url,shapefile_url,filter,n_tracts
+CalEnviroScreen 5.0 (OEHHA / CalEPA),https://publish.data.ca.gov/dataset/calenviroscreen-5-0,https://publish.data.ca.gov/dataset/72b28c84-ceac-4886-9f71-d422470d2223/resource/c4e277e0-cf23-4a8f-b07e-c8544c5d3d2b/download/calenviroscreen50_070126.csv,https://publish.data.ca.gov/dataset/72b28c84-ceac-4886-9f71-d422470d2223/resource/e3d16016-1828-424f-85a6-f7731033d338/download/calenviroscreen50results_f_070126.shp.zip,county contains 'San Diego',736
