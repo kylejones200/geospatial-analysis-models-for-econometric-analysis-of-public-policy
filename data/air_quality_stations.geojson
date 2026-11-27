@@ -1,0 +1,25 @@
+{
+"type": "FeatureCollection",
+"name": "air_quality_stations",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "station_id": "AQ00", "pm25": 16.871072205417562 }, "geometry": { "type": "Point", "coordinates": [ -117.177478261222419, 32.861576545384061 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ01", "pm25": 23.157676808350018 }, "geometry": { "type": "Point", "coordinates": [ -117.32005844325505, 33.032723477548835 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ02", "pm25": 18.445450669126657 }, "geometry": { "type": "Point", "coordinates": [ -117.265485419060639, 32.880260240381865 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ03", "pm25": 12.56873420968763 }, "geometry": { "type": "Point", "coordinates": [ -117.020769557201675, 32.72749091894984 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ04", "pm25": 12.715078453943878 }, "geometry": { "type": "Point", "coordinates": [ -116.99558247742803, 33.000442595473885 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ05", "pm25": 6.663168701172399 }, "geometry": { "type": "Point", "coordinates": [ -116.908634551236688, 32.698919834901133 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ06", "pm25": 12.85956308804062 }, "geometry": { "type": "Point", "coordinates": [ -117.074767864079917, 32.777716478962965 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ07", "pm25": 11.292715141926195 }, "geometry": { "type": "Point", "coordinates": [ -116.958204322850406, 32.747597779980723 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ08", "pm25": 18.401256811196369 }, "geometry": { "type": "Point", "coordinates": [ -117.196177794455537, 32.858431992369759 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ09", "pm25": 7.0966432594778812 }, "geometry": { "type": "Point", "coordinates": [ -116.899419957777468, 32.662180377845928 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ10", "pm25": 16.333674562932732 }, "geometry": { "type": "Point", "coordinates": [ -117.129855352398593, 33.125730315871266 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ11", "pm25": 10.705093708627901 }, "geometry": { "type": "Point", "coordinates": [ -116.985640311049792, 33.068843794891968 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ12", "pm25": 15.016779304046365 }, "geometry": { "type": "Point", "coordinates": [ -117.091325154222233, 32.746920269025246 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ13", "pm25": 12.966024139634035 }, "geometry": { "type": "Point", "coordinates": [ -117.025635818942817, 32.779248328169274 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ14", "pm25": 9.0764604884790607 }, "geometry": { "type": "Point", "coordinates": [ -116.986476778779434, 32.716977888916801 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ15", "pm25": 21.875025859080964 }, "geometry": { "type": "Point", "coordinates": [ -117.219153535497384, 32.638744442150433 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ16", "pm25": 22.933778155061646 }, "geometry": { "type": "Point", "coordinates": [ -117.259489214352726, 32.670390252568332 ] } },
+{ "type": "Feature", "properties": { "station_id": "AQ17", "pm25": 7.4551620752975545 }, "geometry": { "type": "Point", "coordinates": [ -116.927701461214752, 32.680003412800161 ] } }
+]
+}

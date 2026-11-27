@@ -35,3 +35,11 @@ service-account*.json
 .AppleDouble
 # Backup files (may contain secrets)
 *.bak
+
+outputs/
+*.png
+data/*.shp
+data/*.shx
+data/*.dbf
+data/*.prj
+data/*.cpg

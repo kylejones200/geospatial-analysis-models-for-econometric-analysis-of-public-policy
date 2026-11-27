@@ -1,0 +1,9 @@
+geopandas>=0.14
+pandas>=2.0
+matplotlib>=3.7
+shapely>=2.0
+pyproj>=3.6
+libpysal>=4.9
+esda>=2.5
+# optional basemap; script runs without it
+contextily>=1.4
