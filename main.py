@@ -66,10 +66,13 @@ def read_vector(stem: str) -> gpd.GeoDataFrame:
 
 
 def maybe_basemap(ax) -> None:
+    # Opt-in only: many tile providers now require API keys.
+    if os.environ.get("GEO_BASEMAP", "").lower() not in {"1", "true", "yes"}:
+        return
     try:
         import contextily as ctx
 
-        ctx.add_basemap(ax, crs="EPSG:4326", source=ctx.providers.CartoDB.Positron)
+        ctx.add_basemap(ax, crs="EPSG:4326", source=ctx.providers.OpenStreetMap.Mapnik)
     except Exception as exc:  # network / provider issues should not fail the smoke
         print(f"Basemap skipped: {exc}")
 
