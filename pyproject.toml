@@ -1,0 +1,20 @@
+[project]
+name = "geospatial-analysis-models-for-econometric-analysis-of-public-policy"
+version = "0.1.0"
+description = "Companion code for Medium article: geospatial analysis models for econometric analysis of public policy"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas>=0.14",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "shapely>=2.0",
+    "pyproj>=3.6",
+    "libpysal>=4.9",
+    "esda>=2.5",
+    "contextily>=1.4",
+    "pysal",
+]
+
+[tool.uv]
+package = false
