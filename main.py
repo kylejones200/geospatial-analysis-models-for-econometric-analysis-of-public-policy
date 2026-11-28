@@ -25,6 +25,8 @@ import pandas as pd
 from esda.moran import Moran
 from libpysal.weights import Queen
 
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUT = ROOT / "outputs"
