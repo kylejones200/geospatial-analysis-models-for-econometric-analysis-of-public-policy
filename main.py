@@ -77,26 +77,29 @@ def main() -> None:
     print(f"Tracts: {source.get('n_tracts')}")
 
     census_tracts = read_vector("sd_census_tracts")
-    population_density = pd.read_csv(DATA / "population_density.csv")
-    pollution = read_vector("air_quality_stations")
-    asthma_rates = pd.read_csv(DATA / "asthma_rates.csv")
-
-    # Prefer attributes already on the CES geojson; CSVs keep article-shaped joins.
-    for frame in (population_density, asthma_rates):
-        frame["tract_id"] = frame["tract_id"].astype(str)
-
-    if "pop_density" not in census_tracts.columns:
-        census_tracts = census_tracts.merge(
-            population_density[["tract_id", "pop_density", "median_income"]],
-            on="tract_id",
-            how="left",
-        )
-    if "asthma_rate" not in census_tracts.columns:
-        census_tracts = census_tracts.merge(asthma_rates, on="tract_id", how="left")
-
-    census_tracts = census_tracts.dropna(
-        subset=["pop_density", "median_income", "asthma_rate", "pollution_level"]
+    census_tracts = census_tracts[["tract_id", "pollution_level", "geometry"]]
+    population_density = pd.read_csv(
+        DATA / "population_density.csv", dtype={"tract_id": str}
     )
+    pollution = read_vector("air_quality_stations")
+    asthma_rates = pd.read_csv(DATA / "asthma_rates.csv", dtype={"tract_id": str})
+
+    # Join the tract attributes explicitly on tract_id
+    n_tracts = len(census_tracts)
+    census_tracts = census_tracts.merge(
+        population_density[["tract_id", "pop_density", "median_income", "poverty_pct"]],
+        on="tract_id",
+        how="left",
+        validate="one_to_one",
+    )
+    census_tracts = census_tracts.merge(
+        asthma_rates, on="tract_id", how="left", validate="one_to_one"
+    )
+    assert len(census_tracts) == n_tracts, "join changed the number of tracts"
+    inputs = ["pop_density", "median_income", "asthma_rate", "pollution_level"]
+    missing = census_tracts[inputs].isna().any(axis=1)
+    print(f"tracts: {n_tracts}; tracts missing a score input: {int(missing.sum())}")
+    census_tracts = census_tracts[~missing].reset_index(drop=True)
     print(census_tracts[["tract_id", "pop_density", "asthma_rate", "pollution_level"]].head())
 
     ax = census_tracts.plot(
