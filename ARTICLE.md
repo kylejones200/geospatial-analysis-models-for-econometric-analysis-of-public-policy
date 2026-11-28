@@ -71,10 +71,22 @@ import geopandas as gpd
 import pandas as pd
 
 census_tracts = gpd.read_file("data/sd_census_tracts.geojson")
-population_density = pd.read_csv("data/population_density.csv")
-asthma_rates = pd.read_csv("data/asthma_rates.csv")
-
 census_tracts["tract_id"] = census_tracts["tract_id"].astype(str)
+census_tracts = census_tracts[["tract_id", "pollution_level", "geometry"]]
+population_density = pd.read_csv("data/population_density.csv", dtype={"tract_id": str})
+asthma_rates = pd.read_csv("data/asthma_rates.csv", dtype={"tract_id": str})
+# Join the tract attributes explicitly on tract_id
+n_tracts = len(census_tracts)
+census_tracts = census_tracts.merge(
+    population_density[["tract_id", "pop_density", "median_income", "poverty_pct"]],
+    on="tract_id", how="left", validate="one_to_one",
+)
+census_tracts = census_tracts.merge(asthma_rates, on="tract_id", how="left", validate="one_to_one")
+assert len(census_tracts) == n_tracts, "join changed the number of tracts"
+inputs = ["pop_density", "median_income", "asthma_rate", "pollution_level"]
+missing = census_tracts[inputs].isna().any(axis=1)
+print(f"tracts: {n_tracts}; tracts missing a score input: {int(missing.sum())}")
+census_tracts = census_tracts[~missing].reset_index(drop=True)
 print(census_tracts[["tract_id", "pop_density", "asthma_rate", "pollution_level"]].head())
 ```
 
