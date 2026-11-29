@@ -38,6 +38,7 @@ service-account*.json
 
 outputs/
 *.png
+!figures/*.png
 data/*.shp
 data/*.shx
 data/*.dbf
