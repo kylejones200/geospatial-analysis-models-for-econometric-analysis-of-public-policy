@@ -20,13 +20,13 @@ Real San Diego layers are built from **CalEnviroScreen 5.0** (California GIS / O
 ## Refresh
 
 ```bash
-python scripts/fetch_calenviroscreen.py
-python main.py
+uv run geopolicy fetch      # or: python scripts/fetch_calenviroscreen.py
+uv run geopolicy            # or: python main.py
 ```
 
 Caches full statewide downloads under `.cache/calenviroscreen/` (gitignored).
 
 ## Notes
 
-- CalEnviroScreen does **not** publish median household income. `median_income` in this repo is a **documented proxy** from the CES poverty indicator so the article’s `density / income × asthma × PM2.5` score still runs. Prefer interpreting `poverty_pct` for equity analysis.
+- CalEnviroScreen does **not** publish median household income. `median_income` in this repo is a **documented proxy** from the CES poverty indicator, `120,000 × (1 − poverty% / 100)` USD floored at 15,000 USD (`geopolicy.data.estimate_income_proxy`), so the article’s `density / income × asthma × PM2.5` score runs. Prefer interpreting `poverty_pct` for equity analysis.
 - PM2.5 is CES tract-level modeled concentration, not raw EPA monitor timeseries.
